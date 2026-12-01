@@ -4,21 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siva Reddy | Data Analyst Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Siva Reddy | Portfolio</title>
 
 <style>
-:root {
-  --bg: #050816;
-  --cyan: #00eaff;
-  --purple: #a855f7;
-  --pink: #ff3cac;
-  --green: #00ffa3;
-  --white: #f4f7ff;
-  --muted: #a8b5d3;
-  --panel: rgba(13, 20, 43, .82);
-}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
 * {
   margin: 0;
@@ -26,75 +15,75 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+:root {
+  --blue: #00e5ff;
+  --purple: #8b5cf6;
+  --pink: #ff3cac;
+  --bg: #050816;
+  --card: rgba(13, 18, 42, 0.76);
+  --text: #f5f7ff;
+  --muted: #a6afcc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: var(--bg);
-  color: var(--white);
   font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
   overflow-x: hidden;
 }
 
-/* BACKGROUND */
-#particles {
+/* ANIMATED DOT BACKGROUND */
+#particle-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -3;
-}
-
-.bg-light {
-  position: fixed;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  filter: blur(130px);
-  opacity: .22;
-  pointer-events: none;
   z-index: -2;
-  animation: lightMove 14s infinite alternate ease-in-out;
 }
 
-.light-blue {
-  background: #00eaff;
-  top: -100px;
-  left: -100px;
+.bg-glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .17;
+  z-index: -1;
+  pointer-events: none;
+  animation: glowMove 12s ease-in-out infinite alternate;
 }
 
-.light-purple {
-  background: #a855f7;
-  bottom: -100px;
-  right: -100px;
-  animation-delay: -5s;
+.glow-one {
+  background: #0066ff;
+  top: -150px;
+  left: -150px;
 }
 
-.light-pink {
-  background: #ff3cac;
-  left: 40%;
-  top: 50%;
-  animation-delay: -8s;
+.glow-two {
+  background: #a000ff;
+  right: -150px;
+  bottom: -150px;
+  animation-delay: -4s;
 }
 
-@keyframes lightMove {
-  from { transform: translate(0,0) scale(1); }
-  to { transform: translate(100px,-80px) scale(1.3); }
+@keyframes glowMove {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(90px, 70px) scale(1.3); }
 }
 
-/* NAVIGATION */
-header {
+/* NAVBAR */
+nav {
   position: sticky;
   top: 0;
-  z-index: 999;
-  background: rgba(5,8,22,.84);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(0,234,255,.15);
-}
-
-.navbar {
-  max-width: 1200px;
-  margin: auto;
-  padding: 17px 24px;
+  z-index: 100;
+  padding: 18px 7%;
+  background: rgba(5, 8, 22, .82);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(0, 229, 255, .15);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -102,79 +91,124 @@ header {
 }
 
 .logo {
-  font-family: Orbitron, sans-serif;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--cyan);
-  text-shadow: 0 0 15px #00eaff66;
-  font-size: 21px;
+  color: var(--blue);
+  text-shadow: 0 0 15px rgba(0,229,255,.45);
 }
 
 .nav-links {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 20px;
   justify-content: center;
 }
 
 .nav-links button {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid transparent;
-  padding: 9px 13px;
-  border-radius: 9px;
+  border: none;
+  background: none;
+  color: #c4cbe0;
   font-family: inherit;
   cursor: pointer;
   transition: .3s;
+  font-size: 13px;
 }
 
-.nav-links button:hover,
-.nav-links button.active {
-  color: var(--cyan);
-  border-color: var(--cyan);
-  background: #00eaff12;
-  box-shadow: 0 0 16px #00eaff22;
+.nav-links button:hover {
+  color: var(--blue);
+  text-shadow: 0 0 10px var(--blue);
 }
 
-/* SECTIONS */
-.section {
-  display: none;
-  min-height: 75vh;
+/* GENERAL */
+.container {
+  width: 90%;
   max-width: 1150px;
   margin: auto;
-  padding: 80px 25px;
-  animation: sectionIn .65s ease;
 }
 
-.section.active {
+section {
+  min-height: 80vh;
+  padding: 100px 0 70px;
+  display: none;
+  animation: sectionEnter .65s ease;
+}
+
+section.active {
   display: block;
 }
 
-@keyframes sectionIn {
-  from { opacity: 0; transform: translateY(30px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes sectionEnter {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .section-title {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(27px, 4vw, 40px);
-  margin-bottom: 15px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(26px, 4vw, 40px);
+  text-align: center;
+  margin-bottom: 45px;
 }
 
 .section-title span {
-  color: var(--cyan);
-  text-shadow: 0 0 15px #00eaff33;
+  color: var(--blue);
+  text-shadow: 0 0 15px rgba(0,229,255,.35);
 }
 
-.section-subtitle {
+.card {
+  background: var(--card);
+  border: 1px solid rgba(0,229,255,.17);
+  border-radius: 18px;
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  transition: transform .35s, border .35s, box-shadow .35s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--blue);
+  box-shadow: 0 0 25px rgba(0,229,255,.12);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card h3 {
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.card p {
   color: var(--muted);
   line-height: 1.8;
-  margin-bottom: 35px;
+  font-size: 14px;
 }
 
-/* HERO */
+.more {
+  display: none;
+  margin-top: 15px;
+  color: #dce4ff;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.card.open .more {
+  display: block;
+  animation: sectionEnter .3s ease;
+}
+
+.click-note {
+  text-align: center;
+  margin-top: 25px;
+  color: #8995b5;
+  font-size: 12px;
+}
+
+/* HOME */
 #home {
-  max-width: none;
   min-height: 88vh;
   display: none;
   align-items: center;
@@ -184,408 +218,238 @@ header {
   display: flex;
 }
 
-.hero-inner {
-  max-width: 1150px;
-  width: 100%;
-  margin: auto;
+.hero {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.3fr .7fr;
   align-items: center;
-  gap: 40px;
-}
-
-.hero-tag {
-  color: var(--cyan);
-  letter-spacing: 4px;
-  font-size: 12px;
+  gap: 30px;
 }
 
 .hero h1 {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(37px, 6vw, 76px);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(35px, 6vw, 68px);
   line-height: 1.2;
-  margin: 20px 0;
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+.hero h1 span {
+  background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .hero h2 {
-  color: var(--purple);
-  font-size: 23px;
-  font-weight: 400;
+  color: var(--blue);
+  font-size: 20px;
+  margin: 20px 0;
+  font-weight: 500;
 }
 
 .hero p {
   color: var(--muted);
-  line-height: 1.9;
   max-width: 600px;
-  margin: 20px 0;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 30px;
 }
 
 .btn {
   display: inline-block;
-  padding: 12px 22px;
-  margin: 8px 8px 8px 0;
-  border: 1px solid var(--cyan);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--cyan);
-  cursor: pointer;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: 1px solid var(--blue);
   text-decoration: none;
-  font-family: inherit;
+  color: var(--blue);
+  background: rgba(0,229,255,.06);
   transition: .3s;
+  font-size: 13px;
+  cursor: pointer;
 }
 
 .btn:hover {
-  background: var(--cyan);
+  background: var(--blue);
   color: #050816;
-  box-shadow: 0 0 25px #00eaff66;
-  transform: translateY(-4px);
+  box-shadow: 0 0 22px rgba(0,229,255,.4);
 }
 
-.btn.purple {
-  border-color: var(--purple);
-  color: var(--purple);
+.btn.primary {
+  background: var(--blue);
+  color: #050816;
+  font-weight: 600;
 }
 
-.btn.purple:hover {
-  background: var(--purple);
-  color: white;
-  box-shadow: 0 0 25px #a855f766;
-}
-
-/* 3D ROTATING CUBE */
-.scene {
-  height: 350px;
+/* 3D CUBE */
+.cube-area {
+  height: 300px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  perspective: 1000px;
-  transition: transform .2s ease;
+  align-items: center;
+  perspective: 800px;
 }
 
 .cube {
-  width: 170px;
-  height: 170px;
   position: relative;
+  width: 145px;
+  height: 145px;
   transform-style: preserve-3d;
-  animation: cubeRotate 14s infinite linear;
+  animation: rotateCube 12s linear infinite;
 }
 
-.cube-face {
+.face {
   position: absolute;
-  width: 170px;
-  height: 170px;
+  width: 145px;
+  height: 145px;
+  border: 2px solid var(--blue);
+  background: rgba(0,229,255,.06);
+  box-shadow: inset 0 0 25px rgba(0,229,255,.08),
+              0 0 20px rgba(0,229,255,.15);
   display: flex;
-  align-items: center;
   justify-content: center;
-  font-family: Orbitron, sans-serif;
-  font-size: 19px;
-  font-weight: bold;
-  color: var(--cyan);
-  background: #00eaff0d;
-  border: 2px solid #00eaffaa;
-  box-shadow: inset 0 0 30px #00eaff15, 0 0 20px #00eaff22;
-  backdrop-filter: blur(4px);
+  align-items: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  color: var(--blue);
 }
 
-.cube-face.front  { transform: translateZ(85px); }
-.cube-face.back   { transform: rotateY(180deg) translateZ(85px); }
-.cube-face.right  { transform: rotateY(90deg) translateZ(85px); }
-.cube-face.left   { transform: rotateY(-90deg) translateZ(85px); }
-.cube-face.top    { transform: rotateX(90deg) translateZ(85px); }
-.cube-face.bottom { transform: rotateX(-90deg) translateZ(85px); }
+.front  { transform: translateZ(72px); }
+.back   { transform: rotateY(180deg) translateZ(72px); }
+.right  { transform: rotateY(90deg) translateZ(72px); }
+.left   { transform: rotateY(-90deg) translateZ(72px); }
+.top    { transform: rotateX(90deg) translateZ(72px); }
+.bottom { transform: rotateX(-90deg) translateZ(72px); }
 
-@keyframes cubeRotate {
+@keyframes rotateCube {
   0% { transform: rotateX(0) rotateY(0); }
   100% { transform: rotateX(360deg) rotateY(360deg); }
 }
 
-/* CARDS */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
+/* ABOUT */
+.about-box {
+  max-width: 850px;
+  margin: auto;
 }
 
-.card {
-  position: relative;
-  background: var(--panel);
-  border: 1px solid #00eaff22;
-  border-radius: 17px;
-  padding: 25px;
-  backdrop-filter: blur(14px);
-  overflow: hidden;
-  transform-style: preserve-3d;
-  transition: transform .35s, box-shadow .35s, border .35s;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  height: 3px;
-  width: 100%;
-  left: -100%;
-  top: 0;
-  background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
-  transition: .5s;
-}
-
-.card:hover::before { left: 0; }
-
-.card:hover {
-  border-color: var(--cyan);
-  box-shadow: 0 12px 30px #00eaff15;
-}
-
-.card h3 {
-  color: var(--cyan);
-  margin-bottom: 12px;
-}
-
-.card p {
+.about-box p {
+  font-size: 15px;
+  line-height: 2;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.85;
+  margin-bottom: 18px;
 }
 
-.card-icon {
-  font-size: 33px;
-  margin-bottom: 15px;
-}
-
-/* SKILLS CLICK */
+/* SKILLS */
 .skill-card {
   cursor: pointer;
   text-align: center;
-  border-color: #a855f733;
-  transition: .4s;
 }
 
-.skill-card h3 {
-  color: #c084fc;
+.skill-icon {
+  font-size: 32px;
+  margin-bottom: 15px;
 }
 
-.skill-card.selected {
-  background: linear-gradient(135deg, #00eaff18, #a855f722);
-  border-color: var(--pink);
-  box-shadow: 0 0 25px #ff3cac22;
-  animation: skillFlip .65s ease;
-}
-
-@keyframes skillFlip {
-  0% { transform: rotateY(0) scale(1); }
-  50% { transform: rotateY(180deg) scale(1.07); }
-  100% { transform: rotateY(360deg) scale(1); }
-}
-
-.skill-info {
-  border: 1px solid #00eaff33;
-  border-radius: 14px;
-  padding: 22px;
-  margin-top: 25px;
-  background: #00eaff08;
-  color: var(--muted);
-  min-height: 95px;
-  line-height: 1.8;
-}
-
-/* PROJECT CLICK EXPANSION */
+/* PROJECTS */
 .project-card {
   cursor: pointer;
 }
 
-.project-card.open {
-  animation: projectPop .5s ease;
-  border-color: var(--purple);
-  box-shadow: 0 0 30px #a855f733;
+/* EDUCATION */
+.edu-card {
+  position: relative;
 }
 
-@keyframes projectPop {
-  0% { transform: scale(1) rotateX(0); }
-  50% { transform: scale(1.04) rotateX(8deg); }
-  100% { transform: scale(1) rotateX(0); }
-}
-
-.project-details {
-  display: none;
-  margin-top: 17px;
-  padding-top: 15px;
-  border-top: 1px solid #a855f755;
-  color: #e1e8ff;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.project-card.open .project-details {
-  display: block;
-  animation: sectionIn .4s ease;
-}
-
-.project-details ul {
-  margin: 10px 0 0 18px;
-  color: var(--muted);
-}
-
-.project-label {
-  display: inline-block;
-  border: 1px solid #00eaff44;
-  color: var(--cyan);
-  border-radius: 30px;
-  padding: 5px 11px;
-  font-size: 11px;
-  margin-top: 15px;
-}
-
-/* CONTACT CARDS */
+/* CONTACT */
 .contact-card {
   text-align: center;
   cursor: pointer;
-  transition: .35s;
 }
 
-.contact-card h3 {
-  color: var(--white);
+.contact-card .contact-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
 }
 
-.contact-card:hover {
-  transform: translateY(-7px) scale(1.02);
-}
-
-.contact-card.active {
-  animation: contactFlip .6s ease;
-  border-color: var(--pink);
-  background: linear-gradient(140deg, #00eaff16, #ff3cac19);
-  box-shadow: 0 0 30px #ff3cac22;
-}
-
-@keyframes contactFlip {
-  0% { transform: rotateY(0); }
-  50% { transform: rotateY(180deg) scale(1.05); }
-  100% { transform: rotateY(360deg); }
-}
-
-.contact-details {
-  display: none;
-  margin-top: 15px;
-  padding: 14px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #00eaff22, #a855f733, #ff3cac22);
-  animation: sectionIn .4s ease;
-  overflow-wrap: anywhere;
-}
-
-.contact-card.active .contact-details {
-  display: block;
-}
-
-.contact-details a {
-  color: #fff;
+.contact-card a {
+  color: var(--blue);
   text-decoration: none;
-  font-size: 13px;
-  line-height: 1.8;
+  word-break: break-word;
 }
 
-.contact-details a:hover {
-  text-shadow: 0 0 12px white;
+.contact-card a:hover {
+  text-decoration: underline;
 }
 
 .copy-btn {
-  border: none;
+  margin-top: 12px;
+  border: 1px solid rgba(0,229,255,.4);
+  color: var(--blue);
   background: transparent;
-  color: white;
-  font: inherit;
+  padding: 8px 14px;
+  border-radius: 20px;
   cursor: pointer;
 }
 
-#copyMessage {
-  color: var(--green);
-  margin-top: 20px;
-  text-align: center;
-}
-
-/* ABOUT REVEAL */
-.about-card {
-  cursor: pointer;
-}
-
-.about-card.revealed {
-  animation: hologram .8s ease;
-  border-color: var(--pink);
-  box-shadow: 0 0 30px #ff3cac22;
-}
-
-@keyframes hologram {
-  0% { transform: rotateY(0) scale(1); filter: hue-rotate(0deg); }
-  30% { transform: rotateY(12deg) scale(1.03); filter: hue-rotate(120deg); }
-  70% { transform: rotateY(-12deg) scale(1.03); filter: hue-rotate(240deg); }
-  100% { transform: rotateY(0) scale(1); filter: hue-rotate(0deg); }
+.copy-btn:hover {
+  background: rgba(0,229,255,.1);
 }
 
 /* FOOTER */
 footer {
   text-align: center;
-  padding: 30px 15px;
-  border-top: 1px solid #00eaff22;
-  color: #7482a3;
-  font-size: 13px;
-  line-height: 1.9;
+  padding: 25px;
+  border-top: 1px solid rgba(0,229,255,.12);
+  color: #8490b2;
+  font-size: 12px;
 }
 
-footer span { color: var(--cyan); }
-
 /* RESPONSIVE */
-@media(max-width: 850px) {
-  .navbar {
+@media(max-width: 800px) {
+  nav {
     flex-direction: column;
   }
 
-  .hero-inner {
+  .nav-links {
+    gap: 12px;
+  }
+
+  .hero {
     grid-template-columns: 1fr;
     text-align: center;
   }
 
   .hero p {
-    margin-left: auto;
-    margin-right: auto;
+    margin: auto;
   }
 
-  .scene {
-    min-height: 280px;
+  .hero-buttons {
+    justify-content: center;
   }
 
-  .section {
-    padding: 60px 20px;
+  .cube-area {
+    height: 230px;
+  }
+
+  section {
+    padding: 65px 0;
   }
 }
 
 @media(max-width: 480px) {
   .nav-links button {
     font-size: 11px;
-    padding: 7px 8px;
   }
 
-  .hero h1 { font-size: 37px; }
-
-  .grid {
-    grid-template-columns: 1fr;
+  .logo {
+    font-size: 18px;
   }
 
-  .cube {
-    transform: scale(.85);
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+  .card {
+    padding: 20px;
   }
 }
 </style>
@@ -593,586 +457,377 @@ footer span { color: var(--cyan); }
 
 <body>
 
-<canvas id="particles"></canvas>
-<div class="bg-light light-blue"></div>
-<div class="bg-light light-purple"></div>
-<div class="bg-light light-pink"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="bg-glow glow-one"></div>
+<div class="bg-glow glow-two"></div>
 
-<header>
-<nav class="navbar">
-  <div class="logo">SIVA.DEV</div>
-
+<nav>
+  <div class="logo">SIVA.REDDY</div>
   <div class="nav-links">
-    <button class="active" onclick="showSection('home',this)">Home</button>
-    <button onclick="showSection('about',this)">About</button>
-    <button onclick="showSection('skills',this)">Skills</button>
-    <button onclick="showSection('projects',this)">Projects</button>
-    <button onclick="showSection('education',this)">Education</button>
-    <button onclick="showSection('contact',this)">Contact</button>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('skills')">Skills</button>
+    <button onclick="showSection('projects')">Projects</button>
+    <button onclick="showSection('education')">Education</button>
+    <button onclick="showSection('contact')">Contact</button>
   </div>
 </nav>
-</header>
+
+<main class="container">
 
 <!-- HOME -->
-<section id="home" class="section active">
-<div class="hero-inner">
-
+<section id="home" class="active">
   <div class="hero">
     <div>
-      <div class="hero-tag">WELCOME TO MY DIGITAL WORLD</div>
-
-      <h1>Hello, I'm<br>
-      <span class="gradient-text">Siva Reddy</span></h1>
-
+      <h1>Hello, I'm<br><span>Siva Reddy</span></h1>
       <h2>Data Analyst | Aspiring IT Professional</h2>
-
       <p>
-        Electrical & Electronics Engineering graduate passionate about
-        Data Analytics, Python, SQL, Excel and Power BI.
-        I enjoy exploring data, discovering insights and creating
-        meaningful visualizations.
+        I am passionate about data analytics, technology and transforming
+        raw data into meaningful insights. I am continuously learning SQL,
+        Python, Excel and Power BI to build my career in the IT industry.
       </p>
+      <div class="hero-buttons">
+        <button class="btn primary" onclick="showSection('projects')">Explore Projects</button>
+        <button class="btn" onclick="showSection('contact')">Contact Me</button>
+      </div>
+    </div>
 
-      <button class="btn" onclick="showSection('projects')">Explore Projects ↗</button>
-      <button class="btn purple" onclick="showSection('contact')">Contact Me</button>
+    <div class="cube-area">
+      <div class="cube">
+        <div class="face front">DATA</div>
+        <div class="face back">SQL</div>
+        <div class="face right">POWER BI</div>
+        <div class="face left">PYTHON</div>
+        <div class="face top">ANALYTICS</div>
+        <div class="face bottom">SIVA</div>
+      </div>
     </div>
   </div>
-
-  <div class="scene" id="scene">
-    <div class="cube">
-      <div class="cube-face front">DATA</div>
-      <div class="cube-face back">SIVA</div>
-      <div class="cube-face right">SQL</div>
-      <div class="cube-face left">PYTHON</div>
-      <div class="cube-face top">POWER BI</div>
-      <div class="cube-face bottom">ANALYTICS</div>
-    </div>
-  </div>
-
-</div>
 </section>
 
-<main>
-
 <!-- ABOUT -->
-<section id="about" class="section">
-<h2 class="section-title">About <span>Me</span></h2>
-<p class="section-subtitle">Click the card to activate the hologram effect.</p>
-
-<div class="grid">
-  <div class="card about-card" onclick="animateAbout(this)">
-    <div class="card-icon">👨‍💻</div>
-    <h3>Who I Am</h3>
+<section id="about">
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="card about-box">
     <p>
-      I am an aspiring IT professional with an Electrical and Electronics
-      Engineering background and a strong interest in Data Analytics,
-      programming and technology.
+      Hi! I'm Siva Reddy, an Electrical and Electronics Engineering graduate
+      who is interested in the IT and Data Analytics field.
+    </p>
+    <p>
+      My learning journey includes SQL, Excel, Python, Power BI, data cleaning,
+      data visualization and analytical thinking. I enjoy exploring datasets,
+      finding patterns and presenting information through dashboards.
+    </p>
+    <p>
+      My goal is to continuously improve my technical skills, work on real-world
+      projects and start my professional journey in the technology industry.
     </p>
   </div>
-
-  <div class="card about-card" onclick="animateAbout(this)">
-    <div class="card-icon">🎯</div>
-    <h3>Career Goal</h3>
-    <p>
-      To start my career in the IT industry, work on real-world projects,
-      strengthen my technical skills and grow into a successful Data Analyst.
-    </p>
-  </div>
-
-  <div class="card about-card" onclick="animateAbout(this)">
-    <div class="card-icon">🚀</div>
-    <h3>Interests</h3>
-    <p>
-      Data analysis, dashboards, AI, technology, problem-solving,
-      visualization and learning new tools.
-    </p>
-  </div>
-</div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="section">
-<h2 class="section-title">Technical <span>Skills</span></h2>
-<p class="section-subtitle">Click a skill to see its description and animation.</p>
+<section id="skills">
+  <h2 class="section-title">My <span>Skills</span></h2>
 
-<div class="grid">
-  <div class="card skill-card" onclick="showSkill('SQL',this)">
-    <div class="card-icon">🗄️</div>
-    <h3>SQL</h3>
-    <p>Queries • Joins • Aggregations</p>
+  <div class="grid">
+    <div class="card skill-card" onclick="toggleCard(this)">
+      <div class="skill-icon">📊</div>
+      <h3>Power BI</h3>
+      <p>Dashboards & Data Visualization</p>
+      <div class="more">Building interactive reports, charts, KPI cards, slicers and dashboards. Learning DAX and Power Query.</div>
+    </div>
+
+    <div class="card skill-card" onclick="toggleCard(this)">
+      <div class="skill-icon">🗄️</div>
+      <h3>SQL</h3>
+      <p>Data Querying & Analysis</p>
+      <div class="more">SELECT, WHERE, GROUP BY, HAVING, ORDER BY, JOINs, subqueries and aggregate functions.</div>
+    </div>
+
+    <div class="card skill-card" onclick="toggleCard(this)">
+      <div class="skill-icon">📗</div>
+      <h3>Excel</h3>
+      <p>Data Cleaning & Reporting</p>
+      <div class="more">Sorting, filtering, lookup functions, Pivot Tables, charts and data cleaning.</div>
+    </div>
+
+    <div class="card skill-card" onclick="toggleCard(this)">
+      <div class="skill-icon">🐍</div>
+      <h3>Python</h3>
+      <p>Programming & Analysis</p>
+      <div class="more">Python fundamentals, variables, loops, functions and introductory data analysis.</div>
+    </div>
+
+    <div class="card skill-card" onclick="toggleCard(this)">
+      <div class="skill-icon">🧹</div>
+      <h3>Data Cleaning</h3>
+      <p>Preparing Data</p>
+      <div class="more">Handling duplicates, missing values, formatting inconsistencies and preparing data for analysis.</div>
+    </div>
+
+    <div class="card skill-card" onclick="toggleCard(this)">
+      <div class="skill-icon">📈</div>
+      <h3>Data Analytics</h3>
+      <p>Insights & Reporting</p>
+      <div class="more">Exploring data, understanding trends, analyzing business information and communicating insights.</div>
+    </div>
   </div>
-
-  <div class="card skill-card" onclick="showSkill('Power BI',this)">
-    <div class="card-icon">📊</div>
-    <h3>Power BI</h3>
-    <p>Dashboards • DAX • Power Query</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('Python',this)">
-    <div class="card-icon">🐍</div>
-    <h3>Python</h3>
-    <p>Programming • Logic • Analysis</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('Excel',this)">
-    <div class="card-icon">📈</div>
-    <h3>Microsoft Excel</h3>
-    <p>Formulas • Pivot Tables • Cleaning</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('Pandas',this)">
-    <div class="card-icon">🐼</div>
-    <h3>Pandas</h3>
-    <p>Data manipulation & analysis</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('NumPy',this)">
-    <div class="card-icon">🔢</div>
-    <h3>NumPy</h3>
-    <p>Numerical computing</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('Matplotlib',this)">
-    <div class="card-icon">📉</div>
-    <h3>Matplotlib</h3>
-    <p>Charts & data visualization</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('HTML CSS JavaScript',this)">
-    <div class="card-icon">🌐</div>
-    <h3>HTML, CSS & JavaScript</h3>
-    <p>Web development & animations</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('GitHub',this)">
-    <div class="card-icon">🐙</div>
-    <h3>GitHub</h3>
-    <p>Repositories & project hosting</p>
-  </div>
-
-  <div class="card skill-card" onclick="showSkill('Data Analytics',this)">
-    <div class="card-icon">🔎</div>
-    <h3>Data Analytics</h3>
-    <p>Cleaning • EDA • Insights</p>
-  </div>
-</div>
-
-<div class="skill-info" id="skillInfo">
-  ✨ Click any skill card to reveal its details.
-</div>
+  <p class="click-note">✦ Click on any skill card to see more details ✦</p>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="section">
-<h2 class="section-title">My <span>Projects</span></h2>
-<p class="section-subtitle">Click each project to expand its details.</p>
+<section id="projects">
+  <h2 class="section-title">My <span>Projects</span></h2>
 
-<div class="grid">
+  <div class="grid">
+    <div class="card project-card" onclick="toggleCard(this)">
+      <h3>📊 HR Analytics Dashboard</h3>
+      <p>Employee data analysis using Power BI</p>
+      <div class="more">
+        <b>Tools:</b> Power BI, Excel<br><br>
+        An interactive HR dashboard designed to explore employee data,
+        workforce trends, employee demographics and key HR metrics.
+      </div>
+    </div>
 
-  <div class="card project-card" onclick="toggleProject(this)">
-    <div class="card-icon">👥</div>
-    <h3>HR Analytics Dashboard</h3>
-    <p>Employee analytics and workforce insights using Power BI.</p>
-    <span class="project-label">Power BI • DAX • Power Query</span>
+    <div class="card project-card" onclick="toggleCard(this)">
+      <h3>🛒 Online Retail Analysis</h3>
+      <<p>Retail sales data exploration and visualization</p>
+      <div class="more">
+        <b>Tools:</b> Excel, SQL, Power BI<br><br>
+        An analysis project focused on exploring retail sales data,
+        understanding sales trends, product performance and customer patterns.
+      </div>
+    </div>
 
-    <div class="project-details">
-      <strong>Project Overview</strong>
-      <ul>
-        <li>Analyzed employee and HR metrics.</li>
-        <li>Cleaned data using Power Query.</li>
-        <li>Created DAX measures and KPI indicators.</li>
-        <li>Designed interactive dashboard visuals.</li>
-        <li>Explored workforce patterns and insights.</li>
-      </ul>
+    <div class="card project-card" onclick="toggleCard(this)">
+      <h3>🗄️ SQL Practice Projects</h3>
+      <<p>Querying and analyzing datasets</p>
+      <div class="more">
+        <b>Tools:</b> SQL<br><br>
+        Practicing real-world SQL scenarios involving filtering, aggregation,
+        joins, grouping, sorting and business questions.
+      </div>
     </div>
   </div>
-
-  <div class="card project-card" onclick="toggleProject(this)">
-    <div class="card-icon">🛒</div>
-    <h3>Online Retail Analysis</h3>
-    <p>Retail sales analysis using an online retail dataset.</p>
-    <span class="project-label">Excel • Power BI • Data Cleaning</span>
-
-    <div class="project-details">
-      <strong>Project Overview</strong>
-      <ul>
-        <li>Worked with online retail data.</li>
-        <li>Cleaned and prepared dataset.</li>
-        <li>Analyzed sales and product trends.</li>
-        <li>Explored business metrics.</li>
-        <li>Created visuals to communicate insights.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card project-card" onclick="toggleProject(this)">
-    <div class="card-icon">🗄️</div>
-    <h3>SQL Employee Analysis</h3>
-    <p>SQL practice project analyzing employee information.</p>
-    <span class="project-label">SQL • Filtering • Joins</span>
-
-    <div class="project-details">
-      <strong>Project Overview</strong>
-      <ul>
-        <li>Queried employee datasets.</li>
-        <li>Used WHERE and ORDER BY clauses.</li>
-        <li>Practiced GROUP BY and HAVING.</li>
-        <li>Applied joins and aggregate functions.</li>
-        <li>Answered analytical questions with SQL.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card project-card" onclick="toggleProject(this)">
-    <div class="card-icon">🌌</div>
-    <h3>3D Portfolio Website</h3>
-    <p>Interactive animated portfolio built using web technologies.</p>
-    <span class="project-label">HTML • CSS • JavaScript</span>
-
-    <div class="project-details">
-      <strong>Project Overview</strong>
-      <ul>
-        <li>Designed a dark neon visual theme.</li>
-        <li>Created a rotating 3D cube.</li>
-        <li>Added animated particle background.</li>
-        <li>Built clickable navigation and cards.</li>
-        <li>Added responsive layout for mobile.</li>
-      </ul>
-    </div>
-  </div>
-
-</div>
+  <p class="click-note">✦ Click on any project card to see details ✦</p>
 </section>
 
 <!-- EDUCATION -->
-<section id="education" class="section">
-<h2 class="section-title">Education & <span>Experience</span></h2>
-<p class="section-subtitle">Academic background and practical learning experience.</p>
+<section id="education">
+  <h2 class="section-title">My <span>Education</span></h2>
 
-<div class="grid">
-  <div class="card">
-    <div class="card-icon">🎓</div>
-    <h3>B.Tech – EEE</h3>
-    <p>
-      RISE Krishna Sai Prakasam Group of Institutions
-      <br><br>
-      Electrical & Electronics Engineering
-      <br>
-      2022 – 2026
-    </p>
-  </div>
+  <div class="grid">
+    <div class="card edu-card">
+      <h3>🎓 B.Tech – EEE</h3>
+      <p>RISE Krishna Sai Prakasam Group of Institution</p>
+      <div class="more" style="display:block">
+        Electrical and Electronics Engineering<br>
+        2022 – 2026
+      </div>
+    </div>
 
-  <div class="card">
-    <div class="card-icon">📚</div>
-    <h3>Intermediate</h3>
-    <p>
-      Sri Saraswati Junior College
-      <br><br>
-      Intermediate Education
-    </p>
-  </div>
+    <div class="card edu-card">
+      <h3>📘 Intermediate</h3>
+      <<p>Sri Saraswati Junior College</p>
+      <div class="more" style="display:block">
+        Intermediate Education<br>
+        2021 – 2022
+      </div>
+    </div>
 
-  <div class="card">
-    <div class="card-icon">🏫</div>
-    <h3>SSC</h3>
-    <p>
-      Sri Gurudatta High School
-      <br><br>
-      Secondary School Education
-    </p>
+    <div class="card edu-card">
+      <h3>🏫 SSC</h3>
+      <<p>Sri Gurudatta High School</p>
+      <div class="more" style="display:block">
+        Secondary School Education<br>
+        Completed in 2020
+      </div>
+    </div>
   </div>
-
-  <div class="card">
-    <div class="card-icon">🐍</div>
-    <h3>Python Internship</h3>
-    <p>
-      Completed a 2-month Python internship.
-      <br><br>
-      Practiced Python basics, programming logic, coding and hands-on exercises.
-    </p>
-  </div>
-
-  <div class="card">
-    <div class="card-icon">📜</div>
-    <h3>Data Visualisation</h3>
-    <p>
-      Tata – Forage Virtual Experience
-      <br><br>
-      Data Visualisation: Empowering Business With Effective Insights.
-    </p>
-  </div>
-</div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section">
-<h2 class="section-title">Get In <span>Touch</span></h2>
-<p class="section-subtitle">
-  Click a contact card to reveal its colorful box.
-</p>
+<section id="contact">
+  <h2 class="section-title">Contact <span>Me</span></h2>
 
-<div class="grid">
+  <div class="grid">
+    <div class="card contact-card">
+      <div class="contact-icon">📱</div>
+      <h3>Phone Number</h3>
+      <p>
+        <a href="tel:9347154104">9347154104</a>
+      </p>
+      <button class="copy-btn" onclick="copyText('9347154104', event)">Copy Number</button>
+    </div>
 
-  <!-- PHONE -->
-  <div class="card contact-card" onclick="toggleContact(this)">
-    <div class="card-icon">📱</div>
-    <h3>Phone</h3>
-    <p>Click to reveal number</p>
+    <div class="card contact-card">
+      <div class="contact-icon">✉️</div>
+      <h3>Email Address</h3>
+      <p>
+        <a href="mailto:chinthamreddysivareddy565@gmail.com">
+          chinthamreddysivareddy565@gmail.com
+        </a>
+      </p>
+      <button class="copy-btn" onclick="copyText('chinthamreddysivareddy565@gmail.com', event)">Copy Email</button>
+    </div>
 
-    <div class="contact-details">
-      <a href="tel:+919347154104">+91 93471 54104</a>
-      <br><br>
-      <a href="tel:+919347154104">☎ Call Now</a>
+    <div class="card contact-card">
+      <div class="contact-icon">💼</div>
+      <h3>LinkedIn</h3>
+      <p>Connect professionally</p>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Visit LinkedIn</a>
+    </div>
+
+    <div class="card contact-card">
+      <div class="contact-icon">💻</div>
+      <h3>GitHub</h3>
+      <p>Explore my projects</p>
+      <a href="https://github.com/" target="_blank" rel="noopener">Visit GitHub</a>
     </div>
   </div>
-
-  <!-- EMAIL -->
-  <div class="card contact-card" onclick="toggleContact(this)">
-    <div class="card-icon">📧</div>
-    <h3>Email</h3>
-    <p>Click to reveal email</p>
-
-    <div class="contact-details">
-      <a href="mailto:chinthamreddysivareddy565@gmail.com">
-        chinthamreddysivareddy565@gmail.com
-      </a>
-      <br><br>
-      <a href="mailto:chinthamreddysivareddy565@gmail.com?subject=Job%20Opportunity">
-        ✉ Send Email
-      </a>
-      <br><br>
-      <button class="copy-btn" onclick="copyEmail(event)">📋 Copy Email</button>
-    </div>
-  </div>
-
-  <!-- LINKEDIN -->
-  <div class="card contact-card" onclick="toggleContact(this)">
-    <div class="card-icon">💼</div>
-    <h3>LinkedIn</h3>
-    <p>Click to open profile box</p>
-
-    <div class="contact-details">
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
-        Connect on LinkedIn ↗
-      </a>
-      <br><br>
-      <span style="font-size:12px;color:#cbd5e1">
-        Replace this link with your personal LinkedIn profile URL.
-      </span>
-    </div>
-  </div>
-
-  <!-- GITHUB -->
-  <div class="card contact-card" onclick="toggleContact(this)">
-    <div class="card-icon">🐙</div>
-    <h3>GitHub</h3>
-    <p>Click to open profile box</p>
-
-    <div class="contact-details">
-      <a href="https://github.com/" target="_blank" rel="noopener">
-        Visit GitHub ↗
-      </a>
-      <br><br>
-      <span style="font-size:12px;color:#cbd5e1">
-        Replace this link with your personal GitHub profile URL.
-      </span>
-    </div>
-  </div>
-
-</div>
-
-<p id="copyMessage"></p>
 </section>
 
 </main>
 
 <footer>
-  Designed & Developed by <span>Siva Reddy</span>
-  <br>
-  © 2026 | My Interactive Portfolio
+  <p>© 2026 Siva Reddy | Portfolio</p>
+  <p style="margin-top:8px;color:#00e5ff;">Designed with creativity & code ✦</p>
 </footer>
 
 <script>
-/* NAVIGATION: each section has its own reveal animation */
-function showSection(id, button) {
-  document.querySelectorAll('.section').forEach(section => {
+/* SECTION NAVIGATION */
+function showSection(id) {
+  document.querySelectorAll('main section').forEach(section => {
     section.classList.remove('active');
   });
 
-  const section = document.getElementById(id);
-  if (section) {
-    section.classList.remove('active');
-    void section.offsetWidth;
-    section.classList.add('active');
-  }
-
-  document.querySelectorAll('.nav-links button').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  if (button) button.classList.add('active');
+  const selected = document.getElementById(id);
+  if (selected) selected.classList.add('active');
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* SKILLS: unique text + animation on click */
-const skillDescriptions = {
-  "SQL": "SQL helps retrieve, filter, sort, join and analyze data in databases. I practice SELECT, WHERE, GROUP BY, HAVING, joins and aggregate functions.",
-  "Power BI": "Power BI is used to create interactive dashboards and reports. I practice data cleaning with Power Query, DAX measures, KPI visuals and dashboard design.",
-  "Python": "Python is a programming language I practiced during my internship and self-learning. My learning includes syntax, variables, conditions, loops, functions and problem solving.",
-  "Excel": "Microsoft Excel is used for data analysis, formulas, sorting, filtering, PivotTables, charts and preparing reports.",
-  "Pandas": "Pandas is a Python library used for loading, cleaning, transforming, filtering and analyzing tabular datasets.",
-  "NumPy": "NumPy provides numerical computing tools in Python, including arrays and mathematical operations.",
-  "Matplotlib": "Matplotlib is a Python visualization library used to create charts and plots for exploring data.",
-  "HTML CSS JavaScript": "HTML structures webpages, CSS styles layouts and animations, while JavaScript adds interactive behavior.",
-  "GitHub": "GitHub helps store projects, manage repositories, share code and showcase project work in a portfolio.",
-  "Data Analytics": "Data analytics involves preparing data, exploring patterns, analyzing results and communicating useful insights."
-};
-
-function showSkill(name, element) {
-  document.querySelectorAll('.skill-card').forEach(card => {
-    card.classList.remove('selected');
-  });
-
-  element.classList.remove('selected');
-  void element.offsetWidth;
-  element.classList.add('selected');
-
-  const info = document.getElementById('skillInfo');
-  info.innerHTML = `<strong style="color:#00eaff">${name}</strong><br><br>${skillDescriptions[name]}`;
-  info.style.animation = 'none';
-  void info.offsetWidth;
-  info.style.animation = 'sectionIn .4s ease';
-}
-
-/* PROJECT: click to expand/collapse */
-function toggleProject(card) {
+/* CLICK CARDS */
+function toggleCard(card) {
   card.classList.toggle('open');
 }
 
-/* CONTACT: reveal colored contact box */
-function toggleContact(card) {
-  card.classList.toggle('active');
+/* COPY CONTACT INFO */
+function copyText(text, event) {
+  if (event) event.stopPropagation();
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert('Copied: ' + text))
+    .catch(() => alert('Please manually copy: ' + text));
 }
 
-/* COPY EMAIL */
-function copyEmail(event) {
-  event.stopPropagation();
-
-  const email = "chinthamreddysivareddy565@gmail.com";
-
-  navigator.clipboard.writeText(email).then(() => {
-    document.getElementById('copyMessage').textContent = "Email copied successfully!";
-  }).catch(() => {
-    document.getElementById('copyMessage').textContent = "Copy failed. Please select the email manually.";
-  });
-}
-
-/* ABOUT hologram animation */
-function animateAbout(card) {
-  card.classList.remove('revealed');
-  void card.offsetWidth;
-  card.classList.add('revealed');
-}
-
-/* 3D TILT EFFECT ON CARDS */
-document.querySelectorAll('.card').forEach(card => {
-  card.addEventListener('mousemove', function(e) {
-    if (window.innerWidth < 700) return;
-
-    const rect = card.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-
-    const tiltY = (px - 0.5) * 10;
-    const tiltX = (0.5 - py) * 10;
-
-    if (!card.classList.contains('skill-card') ||
-        !card.classList.contains('selected')) {
-      card.style.transform =
-        `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-3px)`;
-    }
-  });
-
-  card.addEventListener('mouseleave', function() {
-    card.style.transform = '';
-  });
-});
-
-/* MOUSE LIGHTING */
-document.addEventListener('mousemove', function(e) {
-  const x = (e.clientX / window.innerWidth - .5) * 40;
-  const y = (e.clientY / window.innerHeight - .5) * 40;
-
-  const scene = document.getElementById('scene');
-  if (scene) scene.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
-
-  document.documentElement.style.setProperty('--mouseX', e.clientX + 'px');
-  document.documentElement.style.setProperty('--mouseY', e.clientY + 'px');
-});
-
-/* PARTICLE NETWORK BACKGROUND */
-const canvas = document.getElementById('particles');
+/* MOVING PARTICLES & CONNECTING LINES */
+const canvas = document.getElementById('particle-canvas');
 const ctx = canvas.getContext('2d');
 
 let particles = [];
+let mouse = { x: null, y: null };
+let particleCount = window.innerWidth < 600 ? 55 : 100;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
+  particleCount = window.innerWidth < 600 ? 55 : 100;
+  createParticles();
+}
 
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.7;
+    this.vy = (Math.random() - 0.5) * 0.7;
+    this.radius = Math.random() * 2 + 1;
+  }
+
+  move() {
+    this.x += this.vx;
+    this.y += this.vy;
+
+    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+    // Slight mouse attraction
+    if (mouse.x !== null) {
+      const dx = mouse.x - this.x;
+      const dy = mouse.y - this.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < 120 && distance > 0) {
+        this.x -= dx * 0.002;
+        this.y -= dy * 0.002;
+      }
+    }
+  }
+
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = '#00e5ff';
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = '#00e5ff';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+function createParticles() {
   particles = [];
-  let count = Math.min(100, Math.floor(window.innerWidth / 10));
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+}
 
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      radius: Math.random() * 1.8 + .5,
-      dx: (Math.random() - .5) * .5,
-      dy: (Math.random() - .5) * .5
-    });
+function connectParticles() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < 115) {
+        const opacity = 1 - distance / 115;
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(0, 229, 255, ${opacity * 0.25})`;
+        ctx.lineWidth = 0.7;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
   }
 }
 
 function animateParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  particles.forEach((p, i) => {
-    p.x += p.dx;
-    p.y += p.dy;
-
-    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fillStyle = '#00eaff';
-    ctx.shadowBlur = 8;
-    ctx.shadowColor = '#00eaff';
-    ctx.fill();
-
-    for (let j = i + 1; j < particles.length; j++) {
-      let q = particles[j];
-      let dx = p.x - q.x;
-      let dy = p.y - q.y;
-      let distance = Math.sqrt(dx * dx + dy * dy);
-
-      if (distance < 115) {
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(q.x, q.y);
-        ctx.strokeStyle = `rgba(0,234,255,${1 - distance / 115})`;
-        ctx.lineWidth = .35;
-        ctx.stroke();
-      }
-    }
+  particles.forEach(particle => {
+    particle.move();
+    particle.draw();
   });
 
+  connectParticles();
   requestAnimationFrame(animateParticles);
 }
 
+window.addEventListener('mousemove', (e) => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+window.addEventListener('mouseleave', () => {
+  mouse.x = null;
+  mouse.y = null;
+});
+
 window.addEventListener('resize', resizeCanvas);
+
 resizeCanvas();
 animateParticles();
 </script>
