@@ -4,10 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siva Reddy | Portfolio</title>
+<title>Siva Reddy | Interactive Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+:root {
+  --cyan: #00eaff;
+  --blue: #2563ff;
+  --purple: #a855f7;
+  --pink: #ff2bd6;
+  --bg: #030611;
+  --card: rgba(9, 16, 36, 0.82);
+  --text: #f4f7ff;
+  --muted: #a3afca;
+}
 
 * {
   margin: 0;
@@ -15,202 +26,287 @@
   box-sizing: border-box;
 }
 
-:root {
-  --blue: #00e5ff;
-  --purple: #8b5cf6;
-  --pink: #ff3cac;
-  --bg: #050816;
-  --card: rgba(13, 18, 42, 0.76);
-  --text: #f5f7ff;
-  --muted: #a6afcc;
-}
-
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
   background: var(--bg);
   color: var(--text);
+  font-family: 'Poppins', sans-serif;
   overflow-x: hidden;
 }
 
-/* ANIMATED DOT BACKGROUND */
-#particle-canvas {
+/* ================= BACKGROUND ================= */
+
+#space {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -2;
+  z-index: -5;
 }
 
-.bg-glow {
+.bg-light {
   position: fixed;
   width: 450px;
   height: 450px;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: .17;
-  z-index: -1;
+  filter: blur(130px);
+  opacity: .16;
+  z-index: -4;
   pointer-events: none;
-  animation: glowMove 12s ease-in-out infinite alternate;
+  animation: lightDrift 12s ease-in-out infinite alternate;
 }
 
-.glow-one {
-  background: #0066ff;
+.light1 {
+  background: #0055ff;
   top: -150px;
   left: -150px;
 }
 
-.glow-two {
-  background: #a000ff;
-  right: -150px;
-  bottom: -150px;
-  animation-delay: -4s;
+.light2 {
+  background: #b000ff;
+  right: -180px;
+  bottom: -160px;
+  animation-delay: -5s;
 }
 
-@keyframes glowMove {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(90px, 70px) scale(1.3); }
+.light3 {
+  background: #00eaff;
+  top: 45%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  opacity: .07;
+  animation-delay: -3s;
 }
 
-/* NAVBAR */
+@keyframes lightDrift {
+  0% { transform: translate(0, 0) scale(.8); }
+  100% { transform: translate(100px, 90px) scale(1.25); }
+}
+
+/* Rotating rings */
+.orbit {
+  position: fixed;
+  border: 1px solid rgba(0, 234, 255, .07);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -3;
+  animation: orbitRotate linear infinite;
+}
+
+.orbit1 {
+  width: 700px;
+  height: 700px;
+  top: 10%;
+  left: -300px;
+  animation-duration: 60s;
+}
+
+.orbit2 {
+  width: 900px;
+  height: 900px;
+  top: -10%;
+  right: -500px;
+  border-color: rgba(168, 85, 247, .07);
+  animation-duration: 90s;
+  animation-direction: reverse;
+}
+
+.orbit3 {
+  width: 500px;
+  height: 500px;
+  top: 25%;
+  right: -200px;
+  animation-duration: 40s;
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ================= NAVBAR ================= */
+
 nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 18px 7%;
-  background: rgba(5, 8, 22, .82);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(0, 229, 255, .15);
+  padding: 18px 6%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
+  background: rgba(3, 6, 17, .85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 234, 255, .15);
 }
 
 .logo {
-  font-family: 'Orbitron', sans-serif;
+  font-family: Orbitron, sans-serif;
+  color: var(--cyan);
   font-size: 22px;
   font-weight: 700;
-  color: var(--blue);
-  text-shadow: 0 0 15px rgba(0,229,255,.45);
+  text-shadow: 0 0 15px rgba(0,234,255,.5);
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
   justify-content: center;
+  gap: 20px;
 }
 
 .nav-links button {
-  border: none;
   background: none;
-  color: #c4cbe0;
-  font-family: inherit;
+  border: none;
+  color: #c1cbe3;
   cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
   transition: .3s;
-  font-size: 13px;
 }
 
-.nav-links button:hover {
-  color: var(--blue);
-  text-shadow: 0 0 10px var(--blue);
+.nav-links button:hover,
+.nav-links button.selected {
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
 }
 
-/* GENERAL */
+/* ================= MAIN ================= */
+
 .container {
   width: 90%;
-  max-width: 1150px;
+  max-width: 1180px;
   margin: auto;
 }
 
 section {
-  min-height: 80vh;
-  padding: 100px 0 70px;
   display: none;
-  animation: sectionEnter .65s ease;
+  min-height: 82vh;
+  padding: 90px 0;
+  animation: sectionReveal .7s ease;
 }
 
 section.active {
   display: block;
 }
 
-@keyframes sectionEnter {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .section-title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(26px, 4vw, 40px);
+  font-family: Orbitron, sans-serif;
   text-align: center;
+  font-size: clamp(28px, 4vw, 42px);
   margin-bottom: 45px;
 }
 
 .section-title span {
-  color: var(--blue);
-  text-shadow: 0 0 15px rgba(0,229,255,.35);
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(0,234,255,.4);
 }
+
+/* ================= CARD ================= */
 
 .card {
   background: var(--card);
-  border: 1px solid rgba(0,229,255,.17);
+  border: 1px solid rgba(0,234,255,.18);
   border-radius: 18px;
   padding: 25px;
-  backdrop-filter: blur(12px);
-  transition: transform .35s, border .35s, box-shadow .35s;
+  backdrop-filter: blur(15px);
+  position: relative;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(0,234,255,.07),
+    transparent
+  );
+  transition: .7s;
+}
+
+.card:hover::before {
+  left: 120%;
 }
 
 .card:hover {
-  transform: translateY(-7px);
-  border-color: var(--blue);
-  box-shadow: 0 0 25px rgba(0,229,255,.12);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
+  transform: translateY(-8px);
+  border-color: var(--cyan);
+  box-shadow:
+    0 0 18px rgba(0,234,255,.12),
+    0 0 45px rgba(37,99,255,.08);
 }
 
 .card h3 {
-  color: var(--blue);
+  color: var(--cyan);
   margin-bottom: 12px;
+  font-size: 18px;
 }
 
 .card p {
   color: var(--muted);
-  line-height: 1.8;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.clickable {
+  cursor: pointer;
 }
 
 .more {
   display: none;
-  margin-top: 15px;
-  color: #dce4ff;
-  line-height: 1.8;
+  color: #d7e5ff;
   font-size: 13px;
+  line-height: 1.85;
+  margin-top: 15px;
+  border-top: 1px solid rgba(0,234,255,.15);
+  padding-top: 15px;
 }
 
 .card.open .more {
   display: block;
-  animation: sectionEnter .3s ease;
+  animation: sectionReveal .3s ease;
 }
 
-.click-note {
+.note {
   text-align: center;
-  margin-top: 25px;
-  color: #8995b5;
+  color: #8794b6;
   font-size: 12px;
+  margin-top: 28px;
 }
 
-/* HOME */
+/* ================= HOME ================= */
+
 #home {
   min-height: 88vh;
-  display: none;
   align-items: center;
 }
 
@@ -219,165 +315,196 @@ section.active {
 }
 
 .hero {
+  width: 100%;
   display: grid;
-  grid-template-columns: 1.3fr .7fr;
+  grid-template-columns: 1.2fr .8fr;
   align-items: center;
-  gap: 30px;
+  gap: 35px;
+}
+
+.hero-tag {
+  display: inline-block;
+  border: 1px solid rgba(0,234,255,.3);
+  background: rgba(0,234,255,.05);
+  color: var(--cyan);
+  padding: 8px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+  margin-bottom: 22px;
+  letter-spacing: 1px;
 }
 
 .hero h1 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(35px, 6vw, 68px);
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(38px, 6vw, 72px);
   line-height: 1.2;
+  letter-spacing: -1px;
 }
 
 .hero h1 span {
-  background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+  background: linear-gradient(90deg, #00eaff, #8b5cf6, #ff2bd6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .hero h2 {
-  color: var(--blue);
-  font-size: 20px;
-  margin: 20px 0;
+  color: var(--cyan);
+  font-size: clamp(16px, 2vw, 22px);
   font-weight: 500;
+  margin: 20px 0;
 }
 
 .hero p {
   color: var(--muted);
-  max-width: 600px;
   line-height: 1.9;
+  max-width: 620px;
   font-size: 14px;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 15px;
   flex-wrap: wrap;
+  gap: 15px;
   margin-top: 30px;
 }
 
 .btn {
   display: inline-block;
-  padding: 12px 24px;
+  border: 1px solid var(--cyan);
   border-radius: 30px;
-  border: 1px solid var(--blue);
+  padding: 12px 25px;
+  color: var(--cyan);
+  background: rgba(0,234,255,.05);
+  font-family: inherit;
   text-decoration: none;
-  color: var(--blue);
-  background: rgba(0,229,255,.06);
+  cursor: pointer;
   transition: .3s;
   font-size: 13px;
-  cursor: pointer;
 }
 
 .btn:hover {
-  background: var(--blue);
-  color: #050816;
-  box-shadow: 0 0 22px rgba(0,229,255,.4);
+  background: var(--cyan);
+  color: #030611;
+  box-shadow: 0 0 25px rgba(0,234,255,.45);
+  transform: translateY(-3px);
 }
 
 .btn.primary {
-  background: var(--blue);
-  color: #050816;
+  background: var(--cyan);
+  color: #030611;
   font-weight: 600;
 }
 
-/* 3D CUBE */
-.cube-area {
-  height: 300px;
+/* ================= 3D CUBE ================= */
+
+.cube-scene {
+  height: 340px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  perspective: 800px;
+  justify-content: center;
+  perspective: 1000px;
 }
 
 .cube {
+  width: 160px;
+  height: 160px;
   position: relative;
-  width: 145px;
-  height: 145px;
   transform-style: preserve-3d;
-  animation: rotateCube 12s linear infinite;
+  animation: cubeSpin 13s linear infinite;
 }
 
-.face {
+.cube-face {
   position: absolute;
-  width: 145px;
-  height: 145px;
-  border: 2px solid var(--blue);
-  background: rgba(0,229,255,.06);
-  box-shadow: inset 0 0 25px rgba(0,229,255,.08),
-              0 0 20px rgba(0,229,255,.15);
+  width: 160px;
+  height: 160px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 15px;
-  color: var(--blue);
+  font-family: Orbitron, sans-serif;
+  font-size: 14px;
+  color: var(--cyan);
+  border: 2px solid rgba(0,234,255,.8);
+  background: rgba(0,234,255,.045);
+  box-shadow: inset 0 0 25px rgba(0,234,255,.09),
+              0 0 20px rgba(0,234,255,.15);
+  backdrop-filter: blur(5px);
 }
 
-.front  { transform: translateZ(72px); }
-.back   { transform: rotateY(180deg) translateZ(72px); }
-.right  { transform: rotateY(90deg) translateZ(72px); }
-.left   { transform: rotateY(-90deg) translateZ(72px); }
-.top    { transform: rotateX(90deg) translateZ(72px); }
-.bottom { transform: rotateX(-90deg) translateZ(72px); }
+.cube-face.front { transform: translateZ(80px); }
+.cube-face.back { transform: rotateY(180deg) translateZ(80px); }
+.cube-face.right { transform: rotateY(90deg) translateZ(80px); }
+.cube-face.left { transform: rotateY(-90deg) translateZ(80px); }
+.cube-face.top { transform: rotateX(90deg) translateZ(80px); }
+.cube-face.bottom { transform: rotateX(-90deg) translateZ(80px); }
 
-@keyframes rotateCube {
-  0% { transform: rotateX(0) rotateY(0); }
-  100% { transform: rotateX(360deg) rotateY(360deg); }
+@keyframes cubeSpin {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to { transform: rotateX(360deg) rotateY(360deg); }
 }
 
-/* ABOUT */
+/* ================= ABOUT ================= */
+
 .about-box {
-  max-width: 850px;
+  max-width: 900px;
   margin: auto;
 }
 
 .about-box p {
-  font-size: 15px;
-  line-height: 2;
   color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
   margin-bottom: 18px;
 }
 
-/* SKILLS */
+/* ================= SKILLS ================= */
+
 .skill-card {
-  cursor: pointer;
   text-align: center;
 }
 
 .skill-icon {
-  font-size: 32px;
-  margin-bottom: 15px;
+  font-size: 35px;
+  margin-bottom: 14px;
 }
 
-/* PROJECTS */
+/* ================= PROJECTS ================= */
+
 .project-card {
-  cursor: pointer;
+  min-height: 190px;
 }
 
-/* EDUCATION */
+.project-label {
+  display: inline-block;
+  margin-top: 16px;
+  color: #9aa7c6;
+  border: 1px solid rgba(139,92,246,.3);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+/* ================= EDUCATION ================= */
+
 .edu-card {
-  position: relative;
+  text-align: left;
 }
 
-/* CONTACT */
+/* ================= CONTACT ================= */
+
 .contact-card {
   text-align: center;
-  cursor: pointer;
 }
 
-.contact-card .contact-icon {
+.contact-icon {
   font-size: 35px;
   margin-bottom: 15px;
 }
 
 .contact-card a {
-  color: var(--blue);
+  color: var(--cyan);
   text-decoration: none;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .contact-card a:hover {
@@ -385,36 +512,43 @@ section.active {
 }
 
 .copy-btn {
-  margin-top: 12px;
-  border: 1px solid rgba(0,229,255,.4);
-  color: var(--blue);
-  background: transparent;
-  padding: 8px 14px;
+  position: relative;
+  margin-top: 15px;
+  border: 1px solid rgba(0,234,255,.5);
+  color: var(--cyan);
+  background: rgba(0,234,255,.05);
   border-radius: 20px;
+  padding: 8px 15px;
   cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  transition: .3s;
 }
 
 .copy-btn:hover {
-  background: rgba(0,229,255,.1);
+  background: var(--cyan);
+  color: #030611;
 }
 
-/* FOOTER */
+/* ================= FOOTER ================= */
+
 footer {
+  border-top: 1px solid rgba(0,234,255,.15);
   text-align: center;
-  padding: 25px;
-  border-top: 1px solid rgba(0,229,255,.12);
-  color: #8490b2;
+  padding: 30px 15px;
+  color: #8995b5;
   font-size: 12px;
 }
 
-/* RESPONSIVE */
-@media(max-width: 800px) {
+footer span {
+  color: var(--cyan);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 850px) {
   nav {
     flex-direction: column;
-  }
-
-  .nav-links {
-    gap: 12px;
   }
 
   .hero {
@@ -430,46 +564,79 @@ footer {
     justify-content: center;
   }
 
-  .cube-area {
-    height: 230px;
-  }
-
-  section {
-    padding: 65px 0;
+  .cube-scene {
+    height: 260px;
   }
 }
 
-@media(max-width: 480px) {
+@media(max-width: 520px) {
+  nav {
+    padding: 15px 4%;
+  }
+
+  .nav-links {
+    gap: 11px;
+  }
+
   .nav-links button {
     font-size: 11px;
   }
 
   .logo {
-    font-size: 18px;
+    font-size: 19px;
   }
 
-  .card {
-    padding: 20px;
+  section {
+    padding: 65px 0;
   }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cube {
+    width: 125px;
+    height: 125px;
+  }
+
+  .cube-face {
+    width: 125px;
+    height: 125px;
+    font-size: 12px;
+  }
+
+  .cube-face.front { transform: translateZ(62px); }
+  .cube-face.back { transform: rotateY(180deg) translateZ(62px); }
+  .cube-face.right { transform: rotateY(90deg) translateZ(62px); }
+  .cube-face.left { transform: rotateY(-90deg) translateZ(62px); }
+  .cube-face.top { transform: rotateX(90deg) translateZ(62px); }
+  .cube-face.bottom { transform: rotateX(-90deg) translateZ(62px); }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="particle-canvas"></canvas>
-<div class="bg-glow glow-one"></div>
-<div class="bg-glow glow-two"></div>
+<canvas id="space"></canvas>
+
+<div class="bg-light light1"></div>
+<div class="bg-light light2"></div>
+<div class="bg-light light3"></div>
+
+<div class="orbit orbit1"></div>
+<div class="orbit orbit2"></div>
+<div class="orbit orbit3"></div>
 
 <nav>
   <div class="logo">SIVA.REDDY</div>
+
   <div class="nav-links">
-    <button onclick="showSection('home')">Home</button>
-    <button onclick="showSection('about')">About</button>
-    <button onclick="showSection('skills')">Skills</button>
-    <button onclick="showSection('projects')">Projects</button>
-    <button onclick="showSection('education')">Education</button>
-    <button onclick="showSection('contact')">Contact</button>
+    <button class="selected" onclick="showSection('home',this)">Home</button>
+    <button onclick="showSection('about',this)">About</button>
+    <button onclick="showSection('skills',this)">Skills</button>
+    <button onclick="showSection('projects',this)">Projects</button>
+    <button onclick="showSection('education',this)">Education</button>
+    <button onclick="showSection('contact',this)">Contact</button>
   </div>
 </nav>
 
@@ -478,49 +645,62 @@ footer {
 <!-- HOME -->
 <section id="home" class="active">
   <div class="hero">
+
     <div>
+      <div class="hero-tag">WELCOME TO MY DIGITAL WORLD</div>
+
       <h1>Hello, I'm<br><span>Siva Reddy</span></h1>
+
       <h2>Data Analyst | Aspiring IT Professional</h2>
+
       <p>
-        I am passionate about data analytics, technology and transforming
-        raw data into meaningful insights. I am continuously learning SQL,
-        Python, Excel and Power BI to build my career in the IT industry.
+        Passionate about Data Analytics, technology and turning raw data
+        into meaningful insights. I am learning and building my skills in
+        SQL, Python, Excel and Power BI, with a focus on solving problems
+        through data and visualization.
       </p>
+
       <div class="hero-buttons">
         <button class="btn primary" onclick="showSection('projects')">Explore Projects</button>
         <button class="btn" onclick="showSection('contact')">Contact Me</button>
       </div>
     </div>
 
-    <div class="cube-area">
+    <div class="cube-scene">
       <div class="cube">
-        <div class="face front">DATA</div>
-        <div class="face back">SQL</div>
-        <div class="face right">POWER BI</div>
-        <div class="face left">PYTHON</div>
-        <div class="face top">ANALYTICS</div>
-        <div class="face bottom">SIVA</div>
+        <div class="cube-face front">DATA</div>
+        <div class="cube-face back">SQL</div>
+        <div class="cube-face right">POWER BI</div>
+        <div class="cube-face left">PYTHON</div>
+        <div class="cube-face top">ANALYTICS</div>
+        <div class="cube-face bottom">SIVA</div>
       </div>
     </div>
+
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
   <h2 class="section-title">About <span>Me</span></h2>
+
   <div class="card about-box">
     <p>
-      Hi! I'm Siva Reddy, an Electrical and Electronics Engineering graduate
-      who is interested in the IT and Data Analytics field.
+      Hello! I'm Siva Reddy. I completed my Bachelor of Technology in
+      Electrical and Electronics Engineering and am interested in building
+      my career in the IT and Data Analytics industry.
     </p>
+
     <p>
-      My learning journey includes SQL, Excel, Python, Power BI, data cleaning,
-      data visualization and analytical thinking. I enjoy exploring datasets,
-      finding patterns and presenting information through dashboards.
+      I am developing my technical skills in SQL, Power BI, Excel and Python.
+      I enjoy working with datasets, cleaning data, exploring information,
+      creating dashboards and learning how data can support business decisions.
     </p>
+
     <p>
-      My goal is to continuously improve my technical skills, work on real-world
-      projects and start my professional journey in the technology industry.
+      I am continuously learning, practicing, improving my technical knowledge
+      and building projects to gain practical experience. My goal is to grow
+      into a skilled Data Analyst and technology professional.
     </p>
   </div>
 </section>
@@ -530,49 +710,70 @@ footer {
   <h2 class="section-title">My <span>Skills</span></h2>
 
   <div class="grid">
-    <div class="card skill-card" onclick="toggleCard(this)">
+
+    <div class="card clickable skill-card" onclick="toggleCard(this)">
       <div class="skill-icon">📊</div>
       <h3>Power BI</h3>
-      <p>Dashboards & Data Visualization</p>
-      <div class="more">Building interactive reports, charts, KPI cards, slicers and dashboards. Learning DAX and Power Query.</div>
+      <p>Dashboard & Visualization</p>
+      <div class="more">
+        Creating interactive dashboards, KPI cards, charts, slicers and
+        reports. Practicing Power Query transformations and DAX calculations.
+      </div>
     </div>
 
-    <div class="card skill-card" onclick="toggleCard(this)">
+    <div class="card clickable skill-card" onclick="toggleCard(this)">
       <div class="skill-icon">🗄️</div>
       <h3>SQL</h3>
-      <p>Data Querying & Analysis</p>
-      <div class="more">SELECT, WHERE, GROUP BY, HAVING, ORDER BY, JOINs, subqueries and aggregate functions.</div>
+      <p>Database & Querying</p>
+      <div class="more">
+        Practicing SELECT, WHERE, ORDER BY, GROUP BY, HAVING, JOINs,
+        subqueries, aggregate functions and data analysis queries.
+      </div>
     </div>
 
-    <div class="card skill-card" onclick="toggleCard(this)">
+    <div class="card clickable skill-card" onclick="toggleCard(this)">
       <div class="skill-icon">📗</div>
-      <h3>Excel</h3>
-      <p>Data Cleaning & Reporting</p>
-      <div class="more">Sorting, filtering, lookup functions, Pivot Tables, charts and data cleaning.</div>
+      <h3>Microsoft Excel</h3>
+      <p>Data Management</p>
+      <div class="more">
+        Data cleaning, sorting, filtering, formulas, lookup functions,
+        Pivot Tables, charts and basic reporting.
+      </div>
     </div>
 
-    <div class="card skill-card" onclick="toggleCard(this)">
+    <div class="card clickable skill-card" onclick="toggleCard(this)">
       <div class="skill-icon">🐍</div>
       <h3>Python</h3>
-      <p>Programming & Analysis</p>
-      <div class="more">Python fundamentals, variables, loops, functions and introductory data analysis.</div>
+      <p>Programming</p>
+      <div class="more">
+        Python fundamentals, variables, data types, operators, conditions,
+        loops, functions and beginner-level data analysis.
+      </div>
     </div>
 
-    <div class="card skill-card" onclick="toggleCard(this)">
+    <div class="card clickable skill-card" onclick="toggleCard(this)">
       <div class="skill-icon">🧹</div>
       <h3>Data Cleaning</h3>
-      <p>Preparing Data</p>
-      <div class="more">Handling duplicates, missing values, formatting inconsistencies and preparing data for analysis.</div>
+      <p>Data Preparation</p>
+      <div class="more">
+        Preparing datasets by handling duplicate records, missing values,
+        incorrect formats and inconsistent data.
+      </div>
     </div>
 
-    <div class="card skill-card" onclick="toggleCard(this)">
+    <div class="card clickable skill-card" onclick="toggleCard(this)">
       <div class="skill-icon">📈</div>
       <h3>Data Analytics</h3>
-      <p>Insights & Reporting</p>
-      <div class="more">Exploring data, understanding trends, analyzing business information and communicating insights.</div>
+      <p>Business Insights</p>
+      <div class="more">
+        Exploring data, identifying trends, understanding metrics,
+        analyzing business questions and communicating findings.
+      </div>
     </div>
+
   </div>
-  <p class="click-note">✦ Click on any skill card to see more details ✦</p>
+
+  <p class="note">✦ Click a skill card to explore details ✦</p>
 </section>
 
 <!-- PROJECTS -->
@@ -580,37 +781,80 @@ footer {
   <h2 class="section-title">My <span>Projects</span></h2>
 
   <div class="grid">
-    <div class="card project-card" onclick="toggleCard(this)">
-      <h3>📊 HR Analytics Dashboard</h3>
-      <p>Employee data analysis using Power BI</p>
+
+    <!-- PROJECT 1: HR -->
+    <div class="card clickable project-card" onclick="toggleCard(this)">
+      <h3>👥 HR Analytics Dashboard</h3>
+      <p>Employee Data Analysis & Insights</p>
+      <span class="project-label">POWER BI · DATA ANALYTICS</span>
+
       <div class="more">
+        <b>Project Overview:</b><br>
+        An HR analytics dashboard to explore employee information
+        and understand workforce patterns through visual reporting.<br><br>
+
         <b>Tools:</b> Power BI, Excel<br><br>
-        An interactive HR dashboard designed to explore employee data,
-        workforce trends, employee demographics and key HR metrics.
+
+        <b>Focus:</b> Employee metrics, workforce analysis, dashboard
+        design, KPI reporting and interactive visualizations.
       </div>
     </div>
 
-    <div class="card project-card" onclick="toggleCard(this)">
+    <!-- PROJECT 2: SALES -->
+    <div class="card clickable project-card" onclick="toggleCard(this)">
+      <h3>💰 Sales Dashboard</h3>
+      <p>Sales Performance & Business Analysis</p>
+      <span class="project-label">POWER BI · SALES</span>
+
+      <div class="more">
+        <b>Project Overview:</b><br>
+        A sales dashboard designed to analyze sales performance and
+        present key business information in an interactive format.<br><br>
+
+        <b>Tools:</b> Power BI, Excel<br><br>
+
+        <b>Focus:</b> Sales performance, revenue trends, product analysis,
+        comparisons, KPI tracking and interactive charts.
+      </div>
+    </div>
+
+    <!-- PROJECT 3: RETAIL -->
+    <div class="card clickable project-card" onclick="toggleCard(this)">
       <h3>🛒 Online Retail Analysis</h3>
-      <<p>Retail sales data exploration and visualization</p>
+      <p>Retail Transactions & Sales Trends</p>
+      <span class="project-label">EXCEL · SQL · ANALYSIS</span>
+
       <div class="more">
+        <b>Project Overview:</b><br>
+        Exploring online retail transaction data to understand product
+        sales patterns and customer purchasing trends.<br><br>
+
         <b>Tools:</b> Excel, SQL, Power BI<br><br>
-        An analysis project focused on exploring retail sales data,
-        understanding sales trends, product performance and customer patterns.
+
+        <b>Focus:</b> Data preparation, retail metrics, transaction
+        exploration, sales patterns and visual reporting.
       </div>
     </div>
 
-    <div class="card project-card" onclick="toggleCard(this)">
-      <h3>🗄️ SQL Practice Projects</h3>
-      <<p>Querying and analyzing datasets</p>
+    <!-- PROJECT 4: SQL -->
+    <div class="card clickable project-card" onclick="toggleCard(this)">
+      <h3>🗄️ SQL Data Analysis</h3>
+      <p>Business Questions using SQL</p>
+      <span class="project-label">SQL · QUERIES</span>
+
       <div class="more">
-        <b>Tools:</b> SQL<br><br>
-        Practicing real-world SQL scenarios involving filtering, aggregation,
-        joins, grouping, sorting and business questions.
+        <b>Project Overview:</b><br>
+        Practicing database queries to answer business questions and
+        extract meaningful information from structured datasets.<br><br>
+
+        <b>Topics:</b> Filtering, joins, grouping, aggregate functions,
+        sorting, subqueries and conditional logic.
       </div>
     </div>
+
   </div>
-  <p class="click-note">✦ Click on any project card to see details ✦</p>
+
+  <p class="note">✦ Click a project to view its details ✦</p>
 </section>
 
 <!-- EDUCATION -->
@@ -618,18 +862,19 @@ footer {
   <h2 class="section-title">My <span>Education</span></h2>
 
   <div class="grid">
+
     <div class="card edu-card">
-      <h3>🎓 B.Tech – EEE</h3>
-      <p>RISE Krishna Sai Prakasam Group of Institution</p>
+      <h3>🎓 Bachelor of Technology</h3>
+      <p>Electrical & Electronics Engineering</p>
       <div class="more" style="display:block">
-        Electrical and Electronics Engineering<br>
+        RISE Krishna Sai Prakasam Group of Institution<br>
         2022 – 2026
       </div>
     </div>
 
     <div class="card edu-card">
       <h3>📘 Intermediate</h3>
-      <<p>Sri Saraswati Junior College</p>
+      <p>Sri Saraswati Junior College</p>
       <div class="more" style="display:block">
         Intermediate Education<br>
         2021 – 2022
@@ -638,12 +883,13 @@ footer {
 
     <div class="card edu-card">
       <h3>🏫 SSC</h3>
-      <<p>Sri Gurudatta High School</p>
+      <p>Sri Gurudatta High School</p>
       <div class="more" style="display:block">
         Secondary School Education<br>
-        Completed in 2020
+        2020
       </div>
     </div>
+
   </div>
 </section>
 
@@ -652,184 +898,320 @@ footer {
   <h2 class="section-title">Contact <span>Me</span></h2>
 
   <div class="grid">
+
     <div class="card contact-card">
       <div class="contact-icon">📱</div>
-      <h3>Phone Number</h3>
-      <p>
-        <a href="tel:9347154104">9347154104</a>
-      </p>
-      <button class="copy-btn" onclick="copyText('9347154104', event)">Copy Number</button>
+      <h3>Phone</h3>
+      <p><a href="tel:9347154104">9347154104</a></p>
+      <button class="copy-btn" onclick="copyText('9347154104', event)">
+        Copy Phone
+      </button>
     </div>
 
     <div class="card contact-card">
       <div class="contact-icon">✉️</div>
-      <h3>Email Address</h3>
+      <h3>Email</h3>
       <p>
         <a href="mailto:chinthamreddysivareddy565@gmail.com">
           chinthamreddysivareddy565@gmail.com
         </a>
       </p>
-      <button class="copy-btn" onclick="copyText('chinthamreddysivareddy565@gmail.com', event)">Copy Email</button>
+      <button class="copy-btn" onclick="copyText('chinthamreddysivareddy565@gmail.com', event)">
+        Copy Email
+      </button>
     </div>
 
     <div class="card contact-card">
       <div class="contact-icon">💼</div>
       <h3>LinkedIn</h3>
-      <p>Connect professionally</p>
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Visit LinkedIn</a>
+      <p>Professional Profile</p>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
+        Visit LinkedIn
+      </a>
     </div>
 
     <div class="card contact-card">
       <div class="contact-icon">💻</div>
       <h3>GitHub</h3>
-      <p>Explore my projects</p>
-      <a href="https://github.com/" target="_blank" rel="noopener">Visit GitHub</a>
+      <p>Projects & Code</p>
+      <a href="https://github.com/" target="_blank" rel="noopener">
+        Visit GitHub
+      </a>
     </div>
+
   </div>
 </section>
 
 </main>
 
 <footer>
-  <p>© 2026 Siva Reddy | Portfolio</p>
-  <p style="margin-top:8px;color:#00e5ff;">Designed with creativity & code ✦</p>
+  <p>© 2026 <span>Siva Reddy</span> | Personal Portfolio</p>
+  <p style="margin-top:10px">Designed with ⚡ Creativity, Code & Data</p>
 </footer>
 
 <script>
-/* SECTION NAVIGATION */
-function showSection(id) {
+
+/* ========== NAVIGATION ========== */
+
+function showSection(id, button) {
   document.querySelectorAll('main section').forEach(section => {
     section.classList.remove('active');
   });
 
-  const selected = document.getElementById(id);
-  if (selected) selected.classList.add('active');
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-links button').forEach(btn => {
+    btn.classList.remove('selected');
+  });
+
+  if (button) button.classList.add('selected');
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* CLICK CARDS */
+/* ========== CLICK CARDS ========== */
+
 function toggleCard(card) {
   card.classList.toggle('open');
 }
 
-/* COPY CONTACT INFO */
+/* ========== COPY CONTACT ========== */
+
 function copyText(text, event) {
   if (event) event.stopPropagation();
 
   navigator.clipboard.writeText(text)
-    .then(() => alert('Copied: ' + text))
-    .catch(() => alert('Please manually copy: ' + text));
+    .then(() => alert('Copied successfully: ' + text))
+    .catch(() => alert('Copy failed. Please copy manually: ' + text));
 }
 
-/* MOVING PARTICLES & CONNECTING LINES */
-const canvas = document.getElementById('particle-canvas');
+/* ========== PARTICLE GALAXY + LIGHTNING ========== */
+
+const canvas = document.getElementById('space');
 const ctx = canvas.getContext('2d');
 
-let particles = [];
-let mouse = { x: null, y: null };
-let particleCount = window.innerWidth < 600 ? 55 : 100;
+let stars = [];
+let bolts = [];
+let width = 0;
+let height = 0;
+let mouse = { x: -1000, y: -1000 };
+let angle = 0;
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  particleCount = window.innerWidth < 600 ? 55 : 100;
-  createParticles();
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+  createStars();
 }
 
-class Particle {
+class Star {
   constructor() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.vx = (Math.random() - 0.5) * 0.7;
-    this.vy = (Math.random() - 0.5) * 0.7;
-    this.radius = Math.random() * 2 + 1;
+    this.orbitRadius = Math.random() * Math.min(width, height) * 0.65;
+    this.angle = Math.random() * Math.PI * 2;
+    this.speed = (Math.random() * 0.0008 + 0.0002) *
+                 (Math.random() > 0.5 ? 1 : -1);
+    this.size = Math.random() * 1.8 + .5;
+    this.alpha = Math.random() * .7 + .2;
+    this.color = Math.random() > .8 ? 168 : 190;
   }
 
-  move() {
-    this.x += this.vx;
-    this.y += this.vy;
+  update() {
+    this.angle += this.speed * 16;
+  }
 
-    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+  position() {
+    const centerX = width / 2;
+    const centerY = height / 2;
 
-    // Slight mouse attraction
-    if (mouse.x !== null) {
-      const dx = mouse.x - this.x;
-      const dy = mouse.y - this.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
+    const x = centerX + Math.cos(this.angle + angle) * this.orbitRadius;
+    const y = centerY + Math.sin(this.angle + angle) *
+              this.orbitRadius * .65;
 
-      if (distance < 120 && distance > 0) {
-        this.x -= dx * 0.002;
-        this.y -= dy * 0.002;
-      }
-    }
+    return { x, y };
   }
 
   draw() {
+    const pos = this.position();
+
+    const dx = mouse.x - pos.x;
+    const dy = mouse.y - pos.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    let px = pos.x;
+    let py = pos.y;
+
+    if (dist < 130 && dist > 0) {
+      px -= dx * .04;
+      py -= dy * .04;
+    }
+
     ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.fillStyle = '#00e5ff';
+    ctx.arc(px, py, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${this.color},100%,70%,${this.alpha})`;
+    ctx.shadowColor = '#00eaff';
     ctx.shadowBlur = 8;
-    ctx.shadowColor = '#00e5ff';
     ctx.fill();
     ctx.shadowBlur = 0;
   }
 }
 
-function createParticles() {
-  particles = [];
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
+function createStars() {
+  stars = [];
+  const count = width < 600 ? 100 : 190;
+  for (let i = 0; i < count; i++) {
+    stars.push(new Star());
   }
 }
 
-function connectParticles() {
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
+/* Lightning bolt generator */
+function createLightning() {
+  const startX = Math.random() * width;
+  const startY = Math.random() * height * .45;
+  let x = startX;
+  let y = startY;
+
+  const points = [{ x, y }];
+  const steps = Math.floor(Math.random() * 12) + 8;
+
+  for (let i = 0; i < steps; i++) {
+    x += (Math.random() - .5) * 100;
+    y += Math.random() * 35 + 8;
+    points.push({ x, y });
+  }
+
+  bolts.push({
+    points,
+    life: 1,
+    decay: Math.random() * .035 + .02,
+    branches: Math.random() > .5
+  });
+}
+
+function drawLightning(bolt) {
+  ctx.save();
+  ctx.globalAlpha = bolt.life;
+
+  // Outer glow
+  ctx.beginPath();
+  ctx.moveTo(bolt.points[0].x, bolt.points[0].y);
+  bolt.points.forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.strokeStyle = '#2563ff';
+  ctx.lineWidth = 7;
+  ctx.shadowColor = '#00eaff';
+  ctx.shadowBlur = 28;
+  ctx.stroke();
+
+  // Bright inner bolt
+  ctx.beginPath();
+  ctx.moveTo(bolt.points[0].x, bolt.points[0].y);
+  bolt.points.forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.strokeStyle = '#d9ffff';
+  ctx.lineWidth = 1.5;
+  ctx.shadowColor = '#ffffff';
+  ctx.shadowBlur = 18;
+  ctx.stroke();
+
+  // Branch lightning
+  if (bolt.branches && bolt.points.length > 5) {
+    const start = bolt.points[Math.floor(bolt.points.length / 2)];
+    ctx.beginPath();
+    ctx.moveTo(start.x, start.y);
+    let bx = start.x;
+    let by = start.y;
+
+    for (let i = 0; i < 5; i++) {
+      bx += (Math.random() - .5) * 65;
+      by += Math.random() * 24;
+      ctx.lineTo(bx, by);
+    }
+
+    ctx.strokeStyle = '#8b5cf6';
+    ctx.lineWidth = 1;
+    ctx.shadowColor = '#8b5cf6';
+    ctx.shadowBlur = 15;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+  bolt.life -= bolt.decay;
+}
+
+let flash = 0;
+let lightningTimer = 0;
+
+function animateBackground() {
+  ctx.clearRect(0, 0, width, height);
+
+  // Very subtle lightning flash
+  if (flash > 0) {
+    ctx.fillStyle = `rgba(80,130,255,${flash * .035})`;
+    ctx.fillRect(0, 0, width, height);
+    flash *= .82;
+  }
+
+  // Rotating galaxy
+  angle += .00035;
+
+  // Stars movement
+  stars.forEach(star => {
+    star.update();
+    star.draw();
+  });
+
+  // Connecting lines between nearby stars
+  for (let i = 0; i < stars.length; i++) {
+    const p1 = stars[i].position();
+
+    for (let j = i + 1; j < stars.length; j++) {
+      const p2 = stars[j].position();
+      const dx = p1.x - p2.x;
+      const dy = p1.y - p2.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
 
       if (distance < 115) {
-        const opacity = 1 - distance / 115;
+        const opacity = (1 - distance / 115) * .17;
+
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(0, 229, 255, ${opacity * 0.25})`;
-        ctx.lineWidth = 0.7;
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(0,234,255,${opacity})`;
+        ctx.lineWidth = .7;
         ctx.stroke();
       }
     }
   }
+
+  // Random lightning
+  lightningTimer++;
+
+  if (lightningTimer > 150 + Math.random() * 220) {
+    createLightning();
+    flash = .8;
+    lightningTimer = 0;
+  }
+
+  bolts.forEach(drawLightning);
+  bolts = bolts.filter(b => b.life > 0);
+
+  requestAnimationFrame(animateBackground);
 }
 
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  particles.forEach(particle => {
-    particle.move();
-    particle.draw();
-  });
-
-  connectParticles();
-  requestAnimationFrame(animateParticles);
-}
-
-window.addEventListener('mousemove', (e) => {
+window.addEventListener('mousemove', e => {
   mouse.x = e.clientX;
   mouse.y = e.clientY;
 });
 
 window.addEventListener('mouseleave', () => {
-  mouse.x = null;
-  mouse.y = null;
+  mouse.x = -1000;
+  mouse.y = -1000;
 });
 
-window.addEventListener('resize', resizeCanvas);
+window.addEventListener('resize', resize);
 
-resizeCanvas();
-animateParticles();
+resize();
+animateBackground();
+
 </script>
 
 </body>
